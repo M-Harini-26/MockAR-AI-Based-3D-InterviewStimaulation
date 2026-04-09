@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MockAR — AI-Powered Interview Simulation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 1 · LOGIN                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="auth-blob blob-1"></div>
+  <div class="auth-blob blob-2"></div>
+  <div class="auth-card">
+    <div class="auth-logo"><div class="auth-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="auth-illustration">
+      <svg viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="70" width="180" height="6" rx="3" fill="#CBD5F0"/>
+        <rect x="60" y="20" width="80" height="52" rx="6" fill="#4A90E2" opacity="0.15"/>
+        <rect x="64" y="24" width="72" height="44" rx="4" fill="#4A90E2" opacity="0.25"/>
+        <rect x="72" y="32" width="40" height="4" rx="2" fill="#4A90E2" opacity="0.6"/>
+        <rect x="72" y="42" width="56" height="3" rx="2" fill="#7E57C2" opacity="0.4"/>
+        <rect x="72" y="50" width="48" height="3" rx="2" fill="#7E57C2" opacity="0.3"/>
+        <rect x="94" y="72" width="12" height="8" rx="2" fill="#CBD5F0"/>
+        <rect x="84" y="79" width="32" height="4" rx="2" fill="#CBD5F0"/>
+        <circle cx="28" cy="42" r="14" fill="#EEF2FF"/>
+        <circle cx="28" cy="36" r="8" fill="#7E57C2" opacity="0.5"/>
+        <path d="M14 60 Q28 50 42 60" fill="#7E57C2" opacity="0.4"/>
+        <rect x="150" y="28" width="36" height="16" rx="8" fill="#4A90E2" opacity="0.2"/>
+        <circle cx="156" cy="36" r="2" fill="#4A90E2" opacity="0.5"/>
+        <circle cx="163" cy="36" r="2" fill="#4A90E2" opacity="0.5"/>
+        <circle cx="170" cy="36" r="2" fill="#4A90E2" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="auth-title">Welcome back 👋</div>
+    <div class="auth-sub">Sign in to continue your interview prep journey</div>
+    <div class="auth-error-msg" id="login-error">Invalid email or password. Please try again.</div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" id="login-email" type="email" placeholder="Enter your email" autocomplete="email"/>
+      <div class="form-error" id="login-email-err">Please enter a valid email address.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password"/>
+      <div class="form-error" id="login-pass-err">Password cannot be empty.</div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:8px" onclick="handleLogin()">🚀 Sign In</button>
+    <div class="auth-switch">Don't have an account? <a onclick="navigate('register')">Create one</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 2 · REGISTER                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-register" class="screen">
+  <div class="auth-blob blob-1"></div>
+  <div class="auth-blob blob-2"></div>
+  <div class="auth-card">
+    <div class="auth-logo"><div class="auth-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="auth-title">Create your account</div>
+    <div class="auth-sub">Start your AI-powered interview preparation today</div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="reg-name" type="text" placeholder="Your full name" autocomplete="name"/>
+      <div class="form-error" id="reg-name-err">Full name is required.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" id="reg-email" type="email" placeholder="your@email.com" autocomplete="email"/>
+      <div class="form-error" id="reg-email-err">Please enter a valid email address.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Target Role</label>
+      <input class="form-input" id="reg-role" type="text" placeholder="e.g. Software Engineer"/>
+      <div class="form-error" id="reg-role-err">Target role is required.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="reg-password" type="password" placeholder="Create a strong password (min 6 chars)" autocomplete="new-password"/>
+      <div class="form-error" id="reg-pass-err">Password must be at least 6 characters.</div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:8px" onclick="handleRegister()">✨ Create Account</button>
+    <div class="auth-switch">Already have an account? <a onclick="navigate('login')">Sign in</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 3 · DASHBOARD                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-dashboard" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><div class="sidebar-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="sidebar-section">Main Menu</div>
+    <div class="nav-item active" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" onclick="startInterview()"><span class="nav-icon">🎤</span> Start Interview</div>
+    <div class="nav-item" onclick="navigate('feedback')"><span class="nav-icon">📊</span> Performance</div>
+    <div class="nav-item" onclick="navigate('history')"><span class="nav-icon">📋</span> History</div>
+    <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span> Profile</div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="dash-avatar-letter">?</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="dash-sidebar-name">—</div>
+          <div class="sidebar-user-role" id="dash-sidebar-role">—</div>
+        </div>
+        <span style="cursor:pointer;color:var(--text3)" onclick="logout()" title="Sign out">⇠</span>
+      </div>
+    </div>
+  </nav>
+  <div class="main scrollable">
+    <div class="main-inner">
+      <div class="page-header">
+        <div class="page-greeting">Welcome back, <span id="dash-greeting-name">👋</span></div>
+        <div class="page-sub">Ready to ace your next interview?</div>
+      </div>
+      <div class="dash-hero">
+        <div class="dash-hero-text">
+          <h2>Ready for your next mock interview?</h2>
+          <p>Practice with our 3D AI interviewer ARIA and get instant feedback.</p>
+          <button class="btn-hero" onclick="startInterview()">🎤 Start Mock Interview</button>
+        </div>
+        <div class="dash-hero-visual"><div class="dash-avatar-3d">🤖</div></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val" id="dash-sessions">0</div><div class="stat-label">Sessions Completed</div><span class="stat-badge badge-up">Keep going!</span></div>
+        <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-val" id="dash-avg-score">—</div><div class="stat-label">Avg. Score</div><span class="stat-badge badge-up">Complete interviews</span></div>
+        <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val" id="dash-streak">0</div><div class="stat-label">Day Streak</div><span class="stat-badge badge-up">↑ Keep it up!</span></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val" id="dash-best">—</div><div class="stat-label">Best Score</div><span class="stat-badge badge-up">Start interviewing!</span></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="section-title">Recent Sessions</div>
+          <div id="dash-recent-sessions">
+            <div style="text-align:center;padding:24px;color:var(--text3);font-size:13px">No sessions yet. <a onclick="startInterview()" style="color:var(--primary);cursor:pointer;font-weight:600">Start your first interview →</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">Score Trend (Last 7 Sessions)</div>
+          <div class="mini-bars" id="mini-bars"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px">
+            <span style="font-size:12px;color:var(--text3)">Oldest</span>
+            <span style="font-size:12px;color:var(--text3)" id="dash-latest-score">Latest: <strong style="color:var(--primary)">—</strong></span>
+          </div>
+          <div style="margin-top:20px">
+            <div class="section-title" style="margin-bottom:10px;font-size:14px">Skill Tags</div>
+            <div class="skill-tags">
+              <span class="skill-tag">System Design</span><span class="skill-tag">DSA</span>
+              <span class="skill-tag">Behavioural</span><span class="skill-tag">Communication</span>
+              <span class="skill-tag">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">Quick Start — Choose Interview Type</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div onclick="startInterview('technical')" style="border:1.5px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;text-align:center;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--surface2)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'"><div style="font-size:28px;margin-bottom:8px">💻</div><div style="font-size:13px;font-weight:600">Technical</div><div style="font-size:11px;color:var(--text3);margin-top:2px">DSA &amp; System Design</div></div>
+          <div onclick="startInterview('behavioural')" style="border:1.5px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;text-align:center;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--surface2)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'"><div style="font-size:28px;margin-bottom:8px">🤝</div><div style="font-size:13px;font-weight:600">Behavioural</div><div style="font-size:11px;color:var(--text3);margin-top:2px">HR &amp; Soft Skills</div></div>
+          <div onclick="startInterview('system-design')" style="border:1.5px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;text-align:center;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--surface2)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'"><div style="font-size:28px;margin-bottom:8px">📐</div><div style="font-size:13px;font-weight:600">System Design</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Architecture</div></div>
+          <div onclick="startInterview('mixed')" style="border:1.5px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;text-align:center;transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.background='var(--surface2)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent'"><div style="font-size:28px;margin-bottom:8px">🎯</div><div style="font-size:13px;font-weight:600">Mixed</div><div style="font-size:11px;color:var(--text3);margin-top:2px">Full Interview</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 4 · INTERVIEW  (3D ARIA)                          -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-interview" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><div class="sidebar-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="sidebar-section" style="color:#444!important">Menu</div>
+    <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item active"><span class="nav-icon">🎤</span> Interview</div>
+    <div class="nav-item" onclick="navigate('feedback')"><span class="nav-icon">📊</span> Performance</div>
+    <div class="nav-item" onclick="navigate('history')"><span class="nav-icon">📋</span> History</div>
+    <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span> Profile</div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" style="background:rgba(255,255,255,0.05)!important">
+        <div class="sidebar-avatar" id="iv-avatar-letter">?</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" style="color:#fff!important" id="iv-sidebar-name">—</div>
+          <div class="sidebar-user-role" id="iv-sidebar-role">—</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="interview-main">
+    <div class="interview-topbar">
+      <div class="interview-topbar-left">
+        <span class="role-badge" id="iv-role-badge">💻 Software Engineer — Technical</span>
+        <span class="q-counter" id="q-counter">Question 1 of 8</span>
+      </div>
+      <div class="timer-pill"><div class="timer-dot"></div><span id="timer-display">20:00</span></div>
+    </div>
+    <div class="interview-body">
+
+      <!-- ══ Left: 3D ARIA panel ══════════════════════════════ -->
+      <div class="interviewer-panel" id="interviewer-panel">
+
+        <!-- THREE.JS MOUNTS HERE — armodel.js builds canvas inside this div -->
+        <div class="avatar3d-container" id="avatar3d-container">
+          <div class="avatar3d-loader" id="avatar3d-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Loading 3D Interviewer...</div>
+          </div>
+          <div class="ar-speak-rings">
+            <div class="ar-speak-ring"></div>
+            <div class="ar-speak-ring"></div>
+            <div class="ar-speak-ring"></div>
+          </div>
+          <div class="ar-listen-bars">
+            <div class="ar-listen-bar"></div>
+            <div class="ar-listen-bar"></div>
+            <div class="ar-listen-bar"></div>
+            <div class="ar-listen-bar"></div>
+            <div class="ar-listen-bar"></div>
+          </div>
+          <div class="ai-badge" style="z-index:10">AI INTERVIEWER</div>
+          <div class="avatar-mode-badge" id="avatar-mode-badge">⏳ Loading 3D...</div>
+          <!-- #ar-launch-btn is injected by armodel.js -->
+        </div>
+
+        <!-- Live analysis -->
+        <div style="padding:14px 16px;border-top:1px solid #21262d">
+          <div style="font-size:10px;font-weight:700;color:#8890AB;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px">Live Analysis</div>
+          <div class="feedback-bar">
+            <div class="fb-row"><span class="fb-label">Clarity</span><div class="fb-bar-bg"><div class="fb-bar-fill" id="fb-clarity" style="width:0%;background:linear-gradient(to right,#26C485,#2ecc71)"></div></div><span class="fb-score" id="fb-clarity-val">—</span></div>
+            <div class="fb-row"><span class="fb-label">Confidence</span><div class="fb-bar-bg"><div class="fb-bar-fill" id="fb-confidence" style="width:0%;background:linear-gradient(to right,#4A90E2,#5C6BC0)"></div></div><span class="fb-score" id="fb-confidence-val">—</span></div>
+            <div class="fb-row"><span class="fb-label">Pace</span><div class="fb-bar-bg"><div class="fb-bar-fill" id="fb-pace" style="width:0%;background:linear-gradient(to right,#F5A623,#f39c12)"></div></div><span class="fb-score" id="fb-pace-val">—</span></div>
+          </div>
+        </div>
+        <div class="interviewer-footer">
+          <div class="live-indicator"></div>
+          <span class="live-text aria-status-text idle-state" id="iv-live-text">Preparing question...</span>
+        </div>
+
+        <!-- ── Replay question button ─────────────────────────── -->
+        <div class="replay-bar">
+          <button class="replay-btn" id="replay-btn" onclick="replayQuestion()" title="Replay the question aloud" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.87"/>
+            </svg>
+            <span id="replay-btn-label">Replay Question</span>
+          </button>
+          <span class="replay-hint" id="replay-hint">Available after ARIA speaks</span>
+        </div>
+
+      </div>
+
+      <!-- ══ Right: candidate panel ══════════════════════════ -->
+      <div class="candidate-panel">
+        <div class="question-card">
+          <div class="question-num" id="question-num-label">QUESTION 1 OF 8</div>
+          <div class="question-text" id="current-question">"Tell me about yourself."</div>
+        </div>
+        <div class="live-feedback-row">
+          <div class="lf-title">⚡ Live Feedback</div>
+          <div class="lf-chips" id="lf-chips"><div class="lf-chip blue">⏳ ARIA is preparing the question</div></div>
+        </div>
+        <div style="background:#0D1117;border-radius:14px;padding:20px;border:1px solid #21262d">
+          <div style="font-size:11px;color:#8890AB;margin-bottom:10px;font-weight:600">🎤 YOUR RESPONSE</div>
+          <div class="action-row">
+            <div class="waveform-wrap" id="waveform"></div>
+            <button class="mic-btn" id="mic-btn" onclick="toggleMic()" style="opacity:0.5" title="Wait for ARIA to finish speaking">🎤</button>
+          </div>
+          <div class="recording-status" id="recording-status" style="margin-top:10px">Waiting for ARIA to ask the question...</div>
+          <button class="playback-btn" id="playback-btn" onclick="playLastRecording()">▶ Play last recording</button>
+          <div class="mic-notice" id="mic-notice"><span id="mic-notice-text"></span></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:auto">
+          <button class="next-btn" style="flex:1" onclick="prevQuestion()">← Previous</button>
+          <button class="next-btn" style="flex:1;background:rgba(74,144,226,0.2)" onclick="nextQuestion()">Next Question →</button>
+          <button class="next-btn" style="background:rgba(38,196,133,0.1);color:var(--success);border-color:rgba(38,196,133,0.25)" onclick="finishInterview()">Finish ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 5 · PERFORMANCE REPORT                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-feedback" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><div class="sidebar-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="sidebar-section">Main Menu</div>
+    <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" onclick="startInterview()"><span class="nav-icon">🎤</span> Start Interview</div>
+    <div class="nav-item active"><span class="nav-icon">📊</span> Performance</div>
+    <div class="nav-item" onclick="navigate('history')"><span class="nav-icon">📋</span> History</div>
+    <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span> Profile</div>
+    <div class="sidebar-bottom"><div class="sidebar-user"><div class="sidebar-avatar" id="fb-avatar-letter">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="fb-sidebar-name">—</div><div class="sidebar-user-role" id="fb-sidebar-role">—</div></div></div></div>
+  </nav>
+  <div class="main scrollable"><div class="main-inner">
+    <div class="page-header"><div class="page-greeting">Performance <span>Report</span></div><div class="page-sub" id="fb-report-meta">Latest interview report</div></div>
+    <div class="perf-score-hero">
+      <div class="score-ring-wrap"><svg class="score-ring-svg" width="130" height="130" viewBox="0 0 130 130"><circle class="score-ring-bg" cx="65" cy="65" r="50"/><circle class="score-ring-fill" id="score-ring-fill" cx="65" cy="65" r="50"/></svg><div class="score-ring-text"><div class="score-big" id="report-score-big">—</div><div class="score-small">/ 100</div></div></div>
+      <div class="perf-details"><h3 id="report-headline">Complete an interview to see your report</h3><p id="report-summary">Start a mock interview to generate your performance analysis.</p><div class="perf-badges" id="report-badges"><span class="perf-badge">🎤 Start Practicing</span></div></div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Communication Score</div><div class="metric-score" id="m-comm" style="color:var(--success)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-comm-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-comm-note">Complete an interview</div></div>
+      <div class="metric-card"><div class="metric-label">Confidence Score</div><div class="metric-score" id="m-conf" style="color:var(--primary)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-conf-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-conf-note">Complete an interview</div></div>
+      <div class="metric-card"><div class="metric-label">Relevance Score</div><div class="metric-score" id="m-rel" style="color:var(--warning)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-rel-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-rel-note">Complete an interview</div></div>
+      <div class="metric-card"><div class="metric-label">Speaking Pace</div><div class="metric-score" id="m-pace" style="color:var(--purple)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-pace-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-pace-note">Complete an interview</div></div>
+      <div class="metric-card"><div class="metric-label">Technical Accuracy</div><div class="metric-score" id="m-tech" style="color:var(--success)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-tech-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-tech-note">Complete an interview</div></div>
+      <div class="metric-card"><div class="metric-label">Engagement</div><div class="metric-score" id="m-eng" style="color:var(--primary)">—</div><div class="progress-bar-bg"><div class="progress-bar-fill" id="m-eng-bar" style="width:0%"></div></div><div style="font-size:11px;color:var(--text3);margin-top:6px" id="m-eng-note">Complete an interview</div></div>
+    </div>
+    <div class="feedback-card">
+      <div class="ai-tag">🤖 AI-Generated Feedback</div>
+      <div class="feedback-text" id="report-ai-feedback">Complete a mock interview session to receive detailed AI-generated feedback.</div>
+      <ul class="suggestion-list" id="report-suggestions" style="margin-top:16px">
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">💡 Suggestions for Improvement</div>
+        <li><span class="sugg-icon">→</span> Start your first interview to get personalized recommendations.</li>
+      </ul>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:4px">
+      <button class="btn btn-primary" style="width:auto;padding:12px 28px" onclick="startInterview()">🔄 New Interview</button>
+      <button class="btn" style="background:var(--surface2);color:var(--indigo);border:1px solid rgba(92,107,192,.2)" onclick="navigate('history')">📋 View History</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 6 · HISTORY                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-history" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><div class="sidebar-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="sidebar-section">Main Menu</div>
+    <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" onclick="startInterview()"><span class="nav-icon">🎤</span> Start Interview</div>
+    <div class="nav-item" onclick="navigate('feedback')"><span class="nav-icon">📊</span> Performance</div>
+    <div class="nav-item active"><span class="nav-icon">📋</span> History</div>
+    <div class="nav-item" onclick="navigate('profile')"><span class="nav-icon">👤</span> Profile</div>
+    <div class="sidebar-bottom"><div class="sidebar-user"><div class="sidebar-avatar" id="hist-avatar-letter">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="hist-sidebar-name">—</div><div class="sidebar-user-role" id="hist-sidebar-role">—</div></div></div></div>
+  </nav>
+  <div class="main scrollable"><div class="main-inner">
+    <div class="page-header"><div class="page-greeting">Interview <span>History</span></div><div class="page-sub" id="history-count-label">0 sessions completed · All time</div></div>
+    <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;align-items:center">
+      <button class="btn filter-btn" data-filter="all" style="background:var(--primary);color:#fff;padding:8px 18px;font-size:13px" onclick="filterHistory('all',this)">All</button>
+      <button class="btn filter-btn" data-filter="Technical" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:8px 18px;font-size:13px" onclick="filterHistory('Technical',this)">Technical</button>
+      <button class="btn filter-btn" data-filter="Behavioural" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:8px 18px;font-size:13px" onclick="filterHistory('Behavioural',this)">Behavioural</button>
+      <button class="btn filter-btn" data-filter="System Design" style="background:var(--surface);color:var(--text2);border:1px solid var(--border);padding:8px 18px;font-size:13px" onclick="filterHistory('System Design',this)">System Design</button>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <input class="form-input" id="history-search" placeholder="🔍 Search sessions..." style="height:38px;width:220px;font-size:13px" oninput="searchHistory()" onkeydown="if(event.key==='Enter')searchHistory()"/>
+        <button class="btn" style="background:var(--primary);color:#fff;padding:8px 14px;font-size:13px" onclick="searchHistory()">Search</button>
+      </div>
+    </div>
+    <div class="history-grid" id="history-grid"><div style="text-align:center;padding:40px;color:var(--text3);font-size:14px">No sessions yet. <a onclick="startInterview()" style="color:var(--primary);cursor:pointer;font-weight:600">Start your first interview →</a></div></div>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SCREEN 7 · PROFILE                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="screen-profile" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo"><div class="sidebar-logo-icon">🎯</div><span>Mock<b>AR</b></span></div>
+    <div class="sidebar-section">Main Menu</div>
+    <div class="nav-item" onclick="navigate('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" onclick="startInterview()"><span class="nav-icon">🎤</span> Start Interview</div>
+    <div class="nav-item" onclick="navigate('feedback')"><span class="nav-icon">📊</span> Performance</div>
+    <div class="nav-item" onclick="navigate('history')"><span class="nav-icon">📋</span> History</div>
+    <div class="nav-item active"><span class="nav-icon">👤</span> Profile</div>
+    <div class="sidebar-bottom"><div class="sidebar-user"><div class="sidebar-avatar" id="prof-avatar-letter">?</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="prof-sidebar-name">—</div><div class="sidebar-user-role" id="prof-sidebar-role">—</div></div></div></div>
+  </nav>
+  <div class="main scrollable"><div class="main-inner">
+    <div class="page-header"><div class="page-greeting">My <span>Profile</span></div><div class="page-sub">Manage your details and track your progress</div></div>
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profile-hero-avatar">?</div>
+      <div class="profile-info">
+        <h2 id="profile-hero-name">—</h2>
+        <p id="profile-hero-email">—</p>
+        <div class="profile-level">
+          <span class="level-badge">🏆 <span id="profile-level-text">Beginner</span></span>
+          <span class="level-badge">🔥 <span id="profile-streak-text">0</span>-Day Streak</span>
+          <span class="level-badge">✨ <span id="profile-sessions-text">0</span> Sessions</span>
+        </div>
+      </div>
+      <button class="btn" id="edit-profile-btn" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);margin-left:auto;align-self:flex-start" onclick="toggleEditProfile()">✏️ Edit Profile</button>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-section" id="personal-details-section">
+        <div class="profile-section-title">👤 Personal Details</div>
+        <div class="info-row"><span class="info-row-label">Full Name</span><span class="info-row-val" id="pv-name">—</span><input class="info-row-input" id="pe-name" type="text" placeholder="Full Name"/></div>
+        <div class="info-row"><span class="info-row-label">Email</span><span class="info-row-val" id="pv-email">—</span><input class="info-row-input" id="pe-email" type="email" placeholder="Email"/></div>
+        <div class="info-row"><span class="info-row-label">College</span><span class="info-row-val" id="pv-college">—</span><input class="info-row-input" id="pe-college" type="text" placeholder="College/University"/></div>
+        <div class="info-row"><span class="info-row-label">Degree</span><span class="info-row-val" id="pv-degree">—</span><input class="info-row-input" id="pe-degree" type="text" placeholder="Degree"/></div>
+        <div class="info-row"><span class="info-row-label">Target Role</span><span class="info-row-val" id="pv-role">—</span><input class="info-row-input" id="pe-role" type="text" placeholder="Target Role"/></div>
+        <div class="info-row"><span class="info-row-label">Skill Level</span><span class="info-row-val" id="pv-level"><span class="tag tag-blue">Beginner</span></span></div>
+        <div id="save-profile-btn-wrap" style="display:none;margin-top:16px">
+          <button class="btn btn-primary" onclick="saveProfile()" style="width:auto;padding:10px 24px">💾 Save Profile</button>
+          <button class="btn" onclick="cancelEditProfile()" style="background:var(--surface2);color:var(--text2);border:1px solid var(--border);margin-left:10px;padding:10px 20px">Cancel</button>
+        </div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">💡 Skill Proficiency</div>
+        <div class="skill-row"><div class="skill-name">Data Structures</div><div class="skill-bar-bg"><div class="skill-bar-fill" id="skill-ds" style="width:0%;background:linear-gradient(to right,#4A90E2,#5C6BC0)"></div></div><div class="skill-pct" id="skill-ds-pct">0%</div></div>
+        <div class="skill-row"><div class="skill-name">Algorithms</div><div class="skill-bar-bg"><div class="skill-bar-fill" id="skill-algo" style="width:0%;background:linear-gradient(to right,#26C485,#2ecc71)"></div></div><div class="skill-pct" id="skill-algo-pct">0%</div></div>
+        <div class="skill-row"><div class="skill-name">System Design</div><div class="skill-bar-bg"><div class="skill-bar-fill" id="skill-sd" style="width:0%;background:linear-gradient(to right,#F5A623,#f39c12)"></div></div><div class="skill-pct" id="skill-sd-pct">0%</div></div>
+        <div class="skill-row"><div class="skill-name">Communication</div><div class="skill-bar-bg"><div class="skill-bar-fill" id="skill-comm" style="width:0%;background:linear-gradient(to right,#7E57C2,#5C6BC0)"></div></div><div class="skill-pct" id="skill-comm-pct">0%</div></div>
+        <div class="skill-row"><div class="skill-name">Behavioural</div><div class="skill-bar-bg"><div class="skill-bar-fill" id="skill-beh" style="width:0%;background:linear-gradient(to right,#4A90E2,#7E57C2)"></div></div><div class="skill-pct" id="skill-beh-pct">0%</div></div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">🏅 Achievements</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="achievements-grid">
+          <div style="background:var(--surface2);border-radius:12px;padding:14px;text-align:center;opacity:0.45;border:1.5px dashed var(--border)"><div style="font-size:24px;margin-bottom:4px">🎯</div><div style="font-size:12px;font-weight:600">First Interview</div><div style="font-size:11px;color:var(--text3)">Not yet</div></div>
+          <div style="background:var(--surface2);border-radius:12px;padding:14px;text-align:center;opacity:0.45;border:1.5px dashed var(--border)"><div style="font-size:24px;margin-bottom:4px">🔥</div><div style="font-size:12px;font-weight:600">5-Day Streak</div><div style="font-size:11px;color:var(--text3)">Keep going!</div></div>
+          <div style="background:var(--surface2);border-radius:12px;padding:14px;text-align:center;opacity:0.45;border:1.5px dashed var(--border)"><div style="font-size:24px;margin-bottom:4px">⭐</div><div style="font-size:12px;font-weight:600">80+ Score</div><div style="font-size:11px;color:var(--text3)">Not yet</div></div>
+          <div style="background:var(--surface2);border-radius:12px;padding:14px;text-align:center;opacity:0.45;border:1.5px dashed var(--border)"><div style="font-size:24px;margin-bottom:4px">🏆</div><div style="font-size:12px;font-weight:600">10 Sessions</div><div style="font-size:11px;color:var(--text3)">10 to go</div></div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <div class="profile-section-title">📈 Progress Overview</div>
+        <div class="info-row"><span class="info-row-label">Sessions Done</span><span class="info-row-val" style="color:var(--primary);font-weight:700" id="pov-sessions">0</span></div>
+        <div class="info-row"><span class="info-row-label">Average Score</span><span class="info-row-val" style="color:var(--success);font-weight:700" id="pov-avg">—</span></div>
+        <div class="info-row"><span class="info-row-label">Best Score</span><span class="info-row-val" style="color:var(--warning);font-weight:700" id="pov-best">—</span></div>
+        <div class="info-row"><span class="info-row-label">Total Practice</span><span class="info-row-val" id="pov-time">0 min</span></div>
+        <div class="info-row"><span class="info-row-label">Joined</span><span class="info-row-val" id="pov-joined">—</span></div>
+        <div style="margin-top:16px">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Level Progress</div>
+          <div class="progress-bar-bg" style="height:10px"><div class="progress-bar-fill" id="level-progress-bar" style="width:0%;background:linear-gradient(to right,#4A90E2,#7E57C2)"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--text3)"><span id="level-current-label">Beginner</span><span id="level-next-label">Intermediate (3 sessions)</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Scripts: app.js first, then armodel.js which hooks into window.ARModel -->
+<script src="js/app.js"></script>
+<script src="js/armodel.js"></script>
+</body>
+</html>
